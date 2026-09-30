@@ -89,3 +89,22 @@ main {
 
 .fw-semibold { font-weight: 600; }
 .lh-tight { line-height: 1.25; }
+
+@media print {
+  main {
+    display: block;
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .print-hide {
+    display: none !important;
+  }
+
+  .print-content {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}

@@ -173,4 +173,8 @@ export class LineswapReportDailyComponent {
     }
   }
 
+  print(): void {
+    window.print();
+  }
+
 }

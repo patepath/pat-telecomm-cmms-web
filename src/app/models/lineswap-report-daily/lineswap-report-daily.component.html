@@ -2,15 +2,21 @@
     <nav class="navbar navbar-light bg-light mt-2 mb-3">
         <div class="container-fluid">
             <span class="navbar-brand">งานประจำวัน</span>
+            <button class="btn btn-info screen-only" type="button" (click)="print()">
+                <em class="fa fa-print"></em>
+                พิมพ์
+            </button>
         </div>
     </nav>
 
-    <div class="d-flex flex-wrap">
+    <div class="d-flex flex-wrap screen-only">
         <div class="form-group">
             <label>วันที่</label>
             <input type="date" class="form-control" [(ngModel)]="date" (ngModelChange)="search()" >
         </div>
     </div>
+
+    <p class="print-only">วันที่ {{date | date: 'dd-MM-yyyy'}}</p>
     
     <div class="table-responsive mt-5 w-50">
         <h1 class="h5">งานประจำวันทั้งหมด</h1>

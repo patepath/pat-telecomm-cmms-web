@@ -2,10 +2,14 @@
     <nav class="navbar navbar-light bg-light mt-2 mb-3">
         <div class="container-fluid">
             <span class="navbar-brand">งานตามช่วงเวลา</span>
+            <button class="btn btn-info screen-only" type="button" (click)="print()">
+                <em class="fa fa-print"></em>
+                พิมพ์
+            </button>
         </div>
     </nav>
 
-    <div class="d-flex flex-wrap">
+    <div class="d-flex flex-wrap screen-only">
         <div class="form-group">
             <label>ช่วง</label>
             <select class="form-select" #period (change)="changePeriod(period.value)">
@@ -28,6 +32,8 @@
             <input type="date" class="form-control ms-1" [(ngModel)]="toDate" (ngModelChange)="searchbydate()">
         </div>
     </div>
+
+    <p class="print-only">ช่วงวันที่ {{frmDate | date: 'dd-MM-yyyy'}} ถึง {{toDate | date: 'dd-MM-yyyy'}}</p>
     
     <div class="table-responsive mt-5 w-50">
         <h1 class="h5">การปฏิบัติการหมวดสลับสาย</h1>

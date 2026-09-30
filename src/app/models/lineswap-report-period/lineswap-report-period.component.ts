@@ -145,6 +145,10 @@ export class LineswapReportPeriodComponent {
     }
   }
 
+  print(): void {
+    window.print();
+  }
+
   changePeriod(period: string) {
     var today = new Date();
     var year = today.getFullYear();

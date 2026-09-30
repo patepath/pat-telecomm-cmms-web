@@ -1,0 +1,27 @@
+.print-only {
+	display: none;
+}
+
+@media print {
+	.container-fluid.overflow-auto {
+		height: auto !important;
+		overflow: visible !important;
+	}
+
+	.screen-only {
+		display: none !important;
+	}
+
+	.print-only {
+		display: block;
+	}
+
+	.table-responsive {
+		width: 100% !important;
+		overflow: visible !important;
+	}
+
+	table {
+		width: 100% !important;
+	}
+}
