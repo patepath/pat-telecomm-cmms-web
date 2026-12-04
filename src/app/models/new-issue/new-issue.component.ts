@@ -3,7 +3,7 @@ import { FormsModule, FormControl, FormGroup, ReactiveFormsModule, Validators } 
 import { CommonModule } from '@angular/common';
 import { APIfileAttach, Category, Department, Equipment, FileAttachInfomation, Group, Issue, IssueType, LoginInfo, Part, Phone, User } from '../../interfaces';
 import { IssueService } from '../../services/issue.service';
-import { Subject, debounceTime, filter, switchMap } from 'rxjs';
+import { EMPTY, Subject, catchError, of, switchMap, timer } from 'rxjs';
 import { PhoneService } from '../../services/phone.service';
 import { JobsProcessService } from '../../services/jobs-process.service';
 import { Router } from '@angular/router';
@@ -110,15 +110,22 @@ export class NewIssueComponent implements AfterViewInit {
 
 		this.onSearchPhone$
 		.pipe(
-			filter(val => val.length > 2),
-			debounceTime(600),
-			switchMap(val =>  { return this._phoneServ.findbynumber(val) })
+			switchMap(val => val.length > 2
+				? timer(600).pipe(
+					switchMap(() => this._phoneServ.findbynumber(val)),
+					catchError(error => {
+						console.error('Error searching phone numbers:', error);
+						window.alert('ไม่สามารถค้นหาหมายเลขโทรศัพท์ได้');
+						return EMPTY;
+					})
+				)
+				: of([]))
 		)
 		.subscribe(val => {
 			this.phones=val;
 
 			if(this.phones.length == 1) {
-				this.issue.phone = this.phones[0];
+				this.issueFrm.get('phone')?.setValue(this.phones[0]);
 			}
 		})
 	}
@@ -157,7 +164,7 @@ export class NewIssueComponent implements AfterViewInit {
 			$(this).css('font-weight', 'normal');
 		});
 
-		table.on('click', 'tr', function(this: any) {
+		table.on('click', 'tbody tr', function(this: any) {
 			self.editIssue(table.row(this).index());
 		});
 	}
@@ -233,7 +240,11 @@ export class NewIssueComponent implements AfterViewInit {
 		});
 	}
 	
-	editIssue(inx: number) {
+	editIssue(inx: number | null | undefined) {
+		if (inx == null || inx < 0 || inx >= this.issues.length) {
+			return;
+		}
+		this.onSearchPhone$.next('');
 		this.issue = this.issues[inx];
 
 		this._issueServ.findById(this.token, this.issue.id).subscribe(s => { // For get part list.
@@ -273,6 +284,10 @@ export class NewIssueComponent implements AfterViewInit {
 	}
 
 	searchPhone(search: string) {
+		if (this.issueFrm.controls.phone.value?.number !== search) {
+			this.issueFrm.controls.phone.setValue(null);
+			this.phones = [];
+		}
 		this.onSearchPhone$.next(search);
 	}
 
@@ -284,6 +299,7 @@ export class NewIssueComponent implements AfterViewInit {
 	}
 
 	newIssue() {
+		this.onSearchPhone$.next('');
 		this.issueFrm.reset();
 		this.issueFrm.get('created')?.setValue(new Date());
 		this.issueFrm.get('issuetype')?.setValue(0);
@@ -346,27 +362,62 @@ export class NewIssueComponent implements AfterViewInit {
 		this.issue.parts = this.parts;
 		this.issue.status = Number(this.issueFrm.get('status')?.value);
 
-		this._issueServ.save(this.token, this.issue, this.isattach).subscribe(rs => {
-			this.issue.issueno = rs.issueno;
-			if(this.isattach) {
-				this.upload();
-			}
+		this._issueServ.save(this.token, this.issue, this.isattach).subscribe({
+			next: rs => {
+				if (!rs?.success) {
+					console.error('Unable to save issue:', rs);
+					window.alert('ไม่สามารถบันทึกข้อมูลได้ กรุณาลองอีกครั้ง');
+					return;
+				}
+				this.issue.issueno = rs.issueno;
+				if(this.isattach) {
+					this.upload();
+				}
 
-			this.newIssue();
-			this.searchIssue();
+				this.newIssue();
+				this.searchIssue();
+			},
+			error: error => {
+				console.error('Error saving issue:', error);
+				window.alert('ไม่สามารถบันทึกข้อมูลได้ กรุณาลองอีกครั้ง');
+			}
 		});
 	}
 
+	get canPrint(): boolean {
+		const { phone, issuetype, issueby } = this.issueFrm.value;
+		return !!phone?.number && Number(issuetype) > 0 && !!issueby;
+	}
+
 	print() {
+		const { phone, issuetype, issuetypeother, issueby } = this.issueFrm.value;
+		if (!phone?.number || Number(issuetype) <= 0 || !issueby) {
+			return;
+		}
 		const url = this._router.serializeUrl(this._router.createUrlTree(
 			['/prn-newissue'], 
 			{ 
 				queryParams: {
-					no: this.issue.phone.number,
-					location: this.issue.phone.location,
-					type: this.issue.issuetype,
-					other: this.issue.issuetypeother
+					no: phone.number,
+					location: phone.location,
+					type: Number(issuetype),
+					other: issuetypeother
 				} 
+			}
+		));
+
+		window.open(url, '_blank');
+	}
+
+	printDailyReport() {
+		const date = new Date().toISOString().split('T')[0];
+		const url = this._router.serializeUrl(this._router.createUrlTree(
+			['/operator/report-daily'],
+			{
+				queryParams: {
+					date,
+					autoprint: 'true',
+				}
 			}
 		));
 

@@ -1,8 +1,8 @@
-<div class="container-fluid overflow-auto" style="height: 100vh;">
-    <nav class="navbar navbar-light bg-light mt-2 mb-3">
+<div class="container-fluid overflow-auto report-page" style="height: 100vh;">
+    <nav class="navbar navbar-light bg-light mt-2 mb-3 screen-only">
         <div class="container-fluid">
             <span class="navbar-brand">งานประจำวัน</span>
-            <button class="btn btn-info screen-only" type="button" (click)="print()">
+            <button class="btn btn-info" type="button" (click)="print()">
                 <em class="fa fa-print"></em>
                 พิมพ์
             </button>
@@ -16,59 +16,69 @@
         </div>
     </div>
 
-    <p class="print-only">วันที่ {{date | date: 'dd-MM-yyyy'}}</p>
-    
-    <div class="table-responsive mt-5 w-50">
-        <h1 class="h5">งานประจำวันทั้งหมด</h1>
+    <section class="print-report">
+        <header class="report-heading">
+            <h1>รายงานประจำวัน</h1>
+            <div class="report-date">
+                <span>วันที่</span>
+                <strong>{{formatThaiDate(date)}}</strong>
+            </div>
+        </header>
 
-        <table id="jobs-daily-all-table" class="table table-hover mt-1">
-            <caption></caption>
+        <div class="report-meta">
+            <p><span>เรียน</span><span>อภบช./ชกบช.(งานไฟฟ้า)/หบพ./ชบพ.(งานโทรศัพท์)</span></p>
+            <p><span>เรื่อง</span><span>รายงานผลการปฏิบัติงาน</span></p>
+        </div>
 
-            <thead>
-                <tr>
-                    <th *ngFor="let header of dataTable1.headerRow">{{header}}</th>
-                </tr>
-            </thead>
+        <p class="report-intro">การปฏิบัติงานหมวดสลับสาย ประจำวันที่ {{formatThaiDate(date)}} ดังนี้</p>
 
-            <tbody>
-                <tr *ngFor="let row of dataTable1.dataRows"></tr>
-            </tbody>
-        </table>
-    </div>
+        <div class="table-responsive report-table summary-table mt-5 w-50">
+            <h1 class="screen-only h5">งานประจำวันทั้งหมด</h1>
+            <table id="jobs-daily-all-table" class="table table-hover mt-1">
+                <thead>
+                    <tr>
+                        <th *ngFor="let header of dataTable1.headerRow">
+                            <span class="screen-only">{{header}}</span>
+                            <span class="print-only">{{header === 'จำนวน' ? 'จำนวน (งาน)' : header}}</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
 
-    <div class="table-responsive mt-3 w-50">
-        <h1 class="h5">งานรับสายโทรศัพท์ภายใน</h1>
+        <section class="report-section">
+            <div class="table-responsive report-table mt-3 w-50">
+                <h2 class="h5"><span class="screen-only">งานรับสายโทรศัพท์ภายใน</span><span class="print-only">1. งานรับสายโทรศัพท์ภายใน</span></h2>
+                <table id="jobs-daily-internal-table" class="table table-hover mt-1">
+                    <thead>
+                        <tr>
+                            <th *ngFor="let header of dataTable2.headerRow">
+                                <span class="screen-only">{{header}}</span>
+                                <span class="print-only">{{header === 'จำนวน' ? 'จำนวน (งาน)' : header}}</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
 
-        <table id="jobs-daily-internal-table" class="table table-hover mt-1">
-            <caption></caption>
-
-            <thead>
-                <tr>
-                    <th *ngFor="let header of dataTable2.headerRow">{{header}}</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr *ngFor="let row of dataTable2.dataRows"></tr>
-            </tbody>
-        </table>
-    </div>
-
-    <div class="table-responsive mt-3 w-50">
-        <h1 class="h5">งานรับสายโทรศัพท์ภายนอก</h1>
-
-        <table id="jobs-daily-external-table" class="table table-hover mt-1">
-            <caption></caption>
-
-            <thead>
-                <tr>
-                    <th *ngFor="let header of dataTable2.headerRow">{{header}}</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                <tr *ngFor="let row of dataTable2.dataRows"></tr>
-            </tbody>
-        </table>
-    </div>
+        <section class="report-section">
+            <div class="table-responsive report-table mt-3 w-50">
+                <h2 class="h5"><span class="screen-only">งานรับสายโทรศัพท์ภายนอก</span><span class="print-only">2. งานรับสายโทรศัพท์ภายนอก</span></h2>
+                <table id="jobs-daily-external-table" class="table table-hover mt-1">
+                    <thead>
+                        <tr>
+                            <th *ngFor="let header of dataTable3.headerRow">
+                                <span class="screen-only">{{header}}</span>
+                                <span class="print-only">{{header === 'จำนวน' ? 'จำนวน (งาน)' : header}}</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </section>
 </div>

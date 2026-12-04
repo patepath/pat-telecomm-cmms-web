@@ -37,12 +37,12 @@
         <div class="d-flex flex-row mb-2">
             <div class="form-group me-1">
                 <label class="label label-default">หมายเลข</label>
-                <input id="search" class="form-control" #search (keyup)="searchPhone(search.value)">
+                <input id="search" class="form-control" #search (input)="searchPhone(search.value)">
             </div>
 
             <div class="form-group me-1">
                 <label class="label label-default">สถานที่/แผนก</label>
-                <select class="form-select" formControlName="phone" (ngModelChange)="changeLocation()">
+                <select class="form-select" formControlName="phone" (change)="changeLocation()">
                     <option *ngFor="let opt of phones" [ngValue]="opt">{{opt.number + ' ' + opt.location}}</option>
                 </select>
             </div>
@@ -90,19 +90,24 @@
         </div>
 
         <div class="d-flex flex-row mt-3 me-1 mb-3">
-            <button class="btn btn-warning me-1" (click)="newIssue()">
+            <button type="button" class="btn btn-warning me-1" (click)="newIssue()">
                 <em class="fa fa-plus"></em>
                 ล้างแบบฟอร์ม
             </button>
 
-            <button class="btn btn-success me-1" (click)="save()">
+            <button type="button" class="btn btn-success me-1" (click)="save()">
                 <em class="fa fa-save"></em>
                 บันทึก
             </button>
 
-            <button class="btn btn-info me-1" (click)="print()" [disabled]="issue.phone == null || issue.issuetype == 0 || issue.issueby == null || issue.issueby == ''">
+            <button type="button" class="btn btn-info me-1" (click)="print()" [disabled]="!canPrint">
                 <em class="fa fa-print"></em>
                 พิมพ์ใบสั่งงาน
+            </button>
+
+            <button type="button" class="btn btn-info me-1" (click)="printDailyReport()">
+                <em class="fa fa-print"></em>
+                พิมพ์รายงานประจำวัน
             </button>
         </div>
     </form>

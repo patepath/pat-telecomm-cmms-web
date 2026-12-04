@@ -2,7 +2,7 @@ import { Component, AfterViewInit } from '@angular/core';
 import { FormsModule, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { APIfileAttach, FileAttachInfomation, IssueInquiry, IssueType, LineswapIssue, LoginInfo, Operator, Phone, User } from '../../interfaces';
 import { CommonModule } from '@angular/common';
-import { debounceTime, filter, Subject, switchMap } from 'rxjs';
+import { debounceTime, filter, of, Subject, switchMap, timer } from 'rxjs';
 import { PhoneService } from '../../services/phone.service';
 import { OperatorService } from '../../services/operator.service';
 import { DomSanitizer, SafeResourceUrl } from '@angular/platform-browser';
@@ -106,9 +106,9 @@ export class LineswapNewIssueComponent implements AfterViewInit {
 		
 		this.onSearchPhone$
 		.pipe(
-			filter(val => val.length > 2),
-			debounceTime(600),
-			switchMap(val =>  { return this._phoneServ.findbynumber(val) })
+			switchMap(val => timer(600).pipe(
+				switchMap(() => val.length > 2 ? this._phoneServ.findbynumber(val) : of([]))
+			))
 		)
 		.subscribe(val => {
 			this.phones=val;
@@ -190,11 +190,18 @@ export class LineswapNewIssueComponent implements AfterViewInit {
 		});
 
 		table.on('click', 'tr', function(this: any) {
-			self.editIssue(table.row(this).index());
+			const index = table.row(this).index();
+			if (index != null) {
+				self.editIssue(index);
+			}
 		});
 	}
 
-	editIssue(inx: number) {
+	editIssue(inx: number | null | undefined) {
+		if (inx == null || inx < 0 || inx >= this.issues.length) {
+			return;
+		}
+
 		this.issue = this.issues[inx];
 
 		this._lineswpServ.findById(this.token, this.issue.id).subscribe(rs => {
@@ -209,6 +216,11 @@ export class LineswapNewIssueComponent implements AfterViewInit {
 	}
 
 	searchPhone(search: string) {
+		const selectedPhone = this.lineswapIssueFrm.get('phone')?.value as Phone | null;
+		if (selectedPhone?.number !== search) {
+			this.lineswapIssueFrm.get('phone')?.setValue(null);
+		}
+		this.phones = [];
 		this.onSearchPhone$.next(search);
 	}
 
@@ -315,18 +327,30 @@ export class LineswapNewIssueComponent implements AfterViewInit {
 	}
 
 	print() {
+		const phone = this.lineswapIssueFrm.get('phone')?.value as Phone | null;
+		const issueType = Number(this.lineswapIssueFrm.get('issuetype')?.value);
+		if (!phone?.number || issueType <= 0) {
+			return;
+		}
+
 		const url = this._router.serializeUrl(this._router.createUrlTree(
 			['/prn-newissue'], 
 			{ 
 				queryParams: {
-					no: this.lineswapIssue.phone.number,
-					location: this.lineswapIssue.phone.location,
-					type: this.lineswapIssue.issuetype,
+					no: phone.number,
+					location: phone.location,
+					type: issueType,
 				} 
 			}
 		));
 
 		window.open(url, '_blank');
+	}
+
+	get canPrint(): boolean {
+		const phone = this.lineswapIssueFrm.get('phone')?.value as Phone | null;
+		const issueType = Number(this.lineswapIssueFrm.get('issuetype')?.value);
+		return !!phone?.number && issueType > 0;
 	}
 
 	getToday() {

@@ -8,7 +8,7 @@
     <form [formGroup]="lineswapIssueFrm" >
         <div class="d-flex flex-row mb-2">
             @if(lineswapIssueFrm.get('issueno')?.value) {
-            <div classs="form-group">
+            <div class="form-group">
                 <label>เลขที่งาน</label>
                 <span class="form-control">{{lineswapIssueFrm.get('issueno')?.value}}</span>
             </div>
@@ -71,17 +71,17 @@
         </div>
 
         <div class="d-flex flex-row mt-3 me-1 mb-3">
-            <button class="btn btn-warning me-1" (click)="newLineSwapIssue()">
+            <button type="button" class="btn btn-warning me-1" (click)="newLineSwapIssue()">
                 <em class="fa fa-plus"></em>
                 ล้างแบบฟอร์ม
             </button>
 
-            <button class="btn btn-success me-1" (click)="save()">
+            <button type="button" class="btn btn-success me-1" (click)="save()">
                 <em class="fa fa-save"></em>
                 บันทึก
             </button>
 
-            <button class="btn btn-info me-1" (click)="print()" [disabled]="lineswapIssue.phone == null || lineswapIssue.issuetype == 0">
+            <button type="button" class="btn btn-info me-1" (click)="print()" [disabled]="!canPrint">
                 <em class="fa fa-print"></em>
                 พิมพ์ใบสั่งงาน
             </button>

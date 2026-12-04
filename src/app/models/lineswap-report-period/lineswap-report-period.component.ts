@@ -41,6 +41,7 @@ export class LineswapReportPeriodComponent {
 
   public frmDate: string;
   public toDate: string;
+  public selectedPeriod: string = '4';
 
   constructor(
     protected readonly _lineswpServ: LineswapService,
@@ -149,7 +150,36 @@ export class LineswapReportPeriodComponent {
     window.print();
   }
 
+  formatPrintDate(date: string): string {
+    const [year, month, day] = date.split('-');
+    return `${month}/${day}/${year}`;
+  }
+
+  getPeriodLabel(period: string): string {
+    switch(period) {
+      case '1': return 'ย้อนหลัง 1 ปีก่อนปีงบประมาณ';
+      case '2': return 'ตั้งแต่เริ่มปีงบประมาณ';
+      case '3': return 'ย้อนหลัง 3 เดือน';
+      case '4': return 'ย้อนหลัง 1 เดือน';
+      case '5': return 'ย้อนหลัง 1 สัปดาห์';
+      default: return '- เลือก -';
+    }
+  }
+
+  getPrintSummaryType(type: string): string {
+    switch(type) {
+      case 'สายใน': return 'งานรับสายโทรศัพท์ภายใน';
+      case 'สายนอก': return 'งานรับสายโทรศัพท์ภายนอก';
+      default: return type;
+    }
+  }
+
+  sumTotals(rows: string[][]): number {
+    return rows.reduce((total, row) => total + Number(row[row.length - 1]), 0);
+  }
+
   changePeriod(period: string) {
+    this.selectedPeriod = period;
     var today = new Date();
     var year = today.getFullYear();
     var month = today.getMonth();

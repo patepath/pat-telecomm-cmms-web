@@ -26,9 +26,11 @@ export class LineswapAllIssueComponent {
 
   public frmDate: string;
   public toDate: string;
+  public selectedPeriod: string = '4';
 
 	public issueTypes: IssueType[]=[];
 	public issueInquiries: IssueInquiry[]=[];
+  public printData: string[][]=[];
 
   constructor(
     private readonly _lineswpServ: LineswapService,
@@ -93,7 +95,28 @@ export class LineswapAllIssueComponent {
   search(): void {
   }    
 
+  print(): void {
+    window.print();
+  }
+
+  formatPrintDate(date: string): string {
+    const [year, month, day] = date.split('-');
+    return `${month}/${day}/${year}`;
+  }
+
+  getPeriodLabel(period: string): string {
+    switch(period) {
+      case '1': return 'ย้อนหลัง 1 ปีก่อนปีงบประมาณ';
+      case '2': return 'ตั้งแต่เริ่มปีงบประมาณ';
+      case '3': return 'ย้อนหลัง 3 เดือน';
+      case '4': return 'ย้อนหลัง 1 เดือน';
+      case '5': return 'ย้อนหลัง 1 สัปดาห์';
+      default: return '- เลือก -';
+    }
+  }
+
   changePeriod(period: string) {
+    this.selectedPeriod = period;
     var today = new Date();
     var year = today.getFullYear();
     var month = today.getMonth();
@@ -155,6 +178,10 @@ export class LineswapAllIssueComponent {
           issue.issuetype == 0 ? '-' : this.issueTypes[issue.issuetype]?.name,
           issue.issuedescription + ''
         ]);
+        this.printData = this.data.map(row => row.slice(1));
+        while (this.printData.length < 15) {
+          this.printData.push(Array(8).fill(''));
+        }
         $('#jobs-all-issue-table').DataTable().clear().rows.add(this.data).draw();
       }
     });

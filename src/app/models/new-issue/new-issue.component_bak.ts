@@ -26,7 +26,7 @@ declare let $:any;
     FormsModule,
 	ReactiveFormsModule,
   ],
-  templateUrl: './new-issue.component.html',
+  templateUrl: './new-issue.component _bak.html',
   styleUrl: './new-issue.component.css'
 })
 export class NewIssueComponent implements AfterViewInit {

@@ -1,10 +1,23 @@
-.print-only {
+.print-report {
 	display: none;
 }
 
+@page {
+	size: A4 portrait;
+	margin: 15mm 20mm;
+}
+
 @media print {
+	:host {
+		color: #000;
+		font-family: "TH Sarabun New", "Noto Serif Thai", serif;
+		font-size: 10pt;
+	}
+
 	.container-fluid.overflow-auto {
+		width: 100% !important;
 		height: auto !important;
+		padding: 0 !important;
 		overflow: visible !important;
 	}
 
@@ -12,16 +25,82 @@
 		display: none !important;
 	}
 
-	.print-only {
+	.print-report {
 		display: block;
 	}
 
-	.table-responsive {
-		width: 100% !important;
-		overflow: visible !important;
+	.print-title {
+		margin: 0 0 5mm;
+		font-size: 12pt;
+		font-weight: 400;
 	}
 
-	table {
-		width: 100% !important;
+	.print-period-controls {
+		display: grid;
+		grid-template-columns: repeat(3, 35mm);
+		gap: 5mm;
+		margin-bottom: 5mm;
+	}
+
+	.print-period-field {
+		display: grid;
+		gap: 1mm;
+	}
+
+	.print-period-field strong {
+		min-height: 8mm;
+		padding: 1mm 2mm;
+		border: 1px solid #444;
+		font-weight: 400;
+	}
+
+	.print-intro {
+		margin: 0 0 2mm 11mm;
+	}
+
+	.print-section {
+		margin-top: 5mm;
+	}
+
+	.print-section h2 {
+		margin: 0 0 2mm 11mm;
+		font-size: 10pt;
+		font-weight: 400;
+	}
+
+	.print-table {
+		width: 100%;
+		margin: 0;
+		border-collapse: collapse;
+		font-size: 9pt;
+	}
+
+	.print-table th,
+	.print-table td {
+		padding: 1mm 1.5mm;
+		border: 1px solid #777;
+		vertical-align: middle;
+	}
+
+	.print-table th {
+		text-align: center;
+		font-weight: 600;
+	}
+
+	.print-table td:first-child,
+	.print-table td:last-child {
+		text-align: center;
+	}
+
+	.print-total {
+		font-weight: 600;
+	}
+
+	.print-total td[colspan] {
+		text-align: center;
+	}
+
+	.print-table tr {
+		break-inside: avoid;
 	}
 }

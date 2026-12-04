@@ -1,11 +1,15 @@
 <div class="container-fluid overflow-auto" style="height: 100vh;">
-    <nav class="navbar navbar-light bg-light mt-2 mb-3">
+    <nav class="navbar navbar-light bg-light mt-2 mb-3 screen-only">
         <div class="container-fluid">
             <span class="navbar-brand">งานทั้งหมด</span>
+            <button class="btn btn-info screen-only" type="button" (click)="print()">
+                <em class="fa fa-print"></em>
+                พิมพ์
+            </button>
         </div>
     </nav>
     
-    <div class="d-flex flex-wrap">
+    <div class="d-flex flex-wrap screen-only">
         <div class="form-group">
             <label>ช่วง</label>
             <select class="form-select" #period (change)="changePeriod(period.value)">
@@ -29,7 +33,46 @@
         </div>
     </div>
 
-    <div class="table-responsive mt-3">
+    <section class="print-only print-report">
+        <h1>รายงานงานทั้งหมด</h1>
+
+        <div class="print-period-controls">
+            <div class="print-period-field">
+                <span>ช่วง</span>
+                <strong>{{getPeriodLabel(selectedPeriod)}}</strong>
+            </div>
+            <div class="print-period-field">
+                <span>เริ่ม</span>
+                <strong>{{formatPrintDate(frmDate)}}</strong>
+            </div>
+            <div class="print-period-field">
+                <span>ถึง</span>
+                <strong>{{formatPrintDate(toDate)}}</strong>
+            </div>
+        </div>
+
+        <table class="print-table">
+            <thead>
+                <tr>
+                    <th>วันที่</th>
+                    <th>เวลา</th>
+                    <th>เลขที่รับเรื่อง</th>
+                    <th>สายโทรเข้า</th>
+                    <th>เลขหมาย</th>
+                    <th>สถานที่</th>
+                    <th>ประเภทงาน</th>
+                    <th>รายละเอียดงาน</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let row of printData">
+                    <td *ngFor="let value of row">{{value}}</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <div class="table-responsive mt-3 screen-only">
         <div class="alert alert-info mb-3" *ngIf="filteredCount > 0">
             <strong>พบผลลัพธ์:</strong> {{ filteredCount }} รายการ
         </div>
