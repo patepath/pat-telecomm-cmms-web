@@ -390,7 +390,10 @@ export class NewIssueComponent implements AfterViewInit {
 	}
 
 	print() {
-		const { phone, issuetype, issuetypeother, issueby } = this.issueFrm.value;
+		const {
+			phone, issuetype, issuetypeother, issueby, issuecontactno,
+			issuedescription, issueno, created, issuecause, issuesolution,
+		} = this.issueFrm.value;
 		if (!phone?.number || Number(issuetype) <= 0 || !issueby) {
 			return;
 		}
@@ -401,7 +404,21 @@ export class NewIssueComponent implements AfterViewInit {
 					no: phone.number,
 					location: phone.location,
 					type: Number(issuetype),
-					other: issuetypeother
+					other: issuetypeother ?? '',
+					contact: issuecontactno ?? '',
+					description: issuedescription ?? '',
+					reporter: issueby,
+					issueNo: issueno ?? '',
+					created: created instanceof Date ? created.toISOString() : String(created ?? ''),
+					cause: issuecause ?? '',
+					solution: issuesolution ?? '',
+					hc: phone.hc ?? '',
+					tc1: phone.tc1 ?? '',
+					tc2: phone.tc2 ?? '',
+					tc3: phone.tc3 ?? '',
+					tc4: phone.tc4 ?? '',
+					tc5: phone.tc5 ?? '',
+					parts: JSON.stringify([]),
 				} 
 			}
 		));

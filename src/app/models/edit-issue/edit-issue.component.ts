@@ -241,7 +241,21 @@ export class EditIssueComponent implements OnInit, AfterViewInit {
 				no: this.issue.phone.number,
 				location: this.issue.phone.location,
 				type: this.issue.issuetype,
-				other: this.issue.issuetypeother
+				other: this.issue.issuetypeother ?? '',
+				contact: this.issue.issuecontactno ?? '',
+				description: this.issue.issuedescription ?? '',
+				reporter: this.issue.issueby ?? '',
+				issueNo: this.issue.issueno ?? '',
+				created: this.issue.created ? new Date(this.issue.created).toISOString() : '',
+				cause: this.issue.issuecause ?? '',
+				solution: this.issue.issuesolution ?? '',
+				hc: this.issue.phone.hc ?? '',
+				tc1: this.issue.phone.tc1 ?? '',
+				tc2: this.issue.phone.tc2 ?? '',
+				tc3: this.issue.phone.tc3 ?? '',
+				tc4: this.issue.phone.tc4 ?? '',
+				tc5: this.issue.phone.tc5 ?? '',
+				parts: JSON.stringify(this.issue.parts ?? []),
 				} 
 			}
 		));

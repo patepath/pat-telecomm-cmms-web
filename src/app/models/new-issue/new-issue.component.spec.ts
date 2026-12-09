@@ -113,7 +113,13 @@ describe('NewIssueComponent', () => {
   it('prints the current form data rather than an older issue', () => {
     component.issue = { phone: { ...phone, number: '9999' }, issuetype: 3 } as Issue;
     component.issueFrm.patchValue({
-      phone, issuetype: 1, issueby: 'ผู้แจ้ง', issuetypeother: 'รายละเอียด',
+      phone,
+      issuetype: 1,
+      issueby: 'ผู้แจ้ง',
+      issuecontactno: '5551234',
+      issuedescription: 'โทรศัพท์ใช้งานไม่ได้',
+      issuetypeother: 'รายละเอียด',
+      created: new Date('2026-12-09T00:00:00.000Z'),
     });
     spyOn(window, 'open').and.returnValue(null);
 
@@ -121,7 +127,26 @@ describe('NewIssueComponent', () => {
     component.print();
 
     expect(router.createUrlTree).toHaveBeenCalledWith(['/prn-newissue'], {
-      queryParams: { no: '1234', location: 'สำนักงาน', type: 1, other: 'รายละเอียด' },
+      queryParams: {
+        no: '1234',
+        location: 'สำนักงาน',
+        type: 1,
+        other: 'รายละเอียด',
+        contact: '5551234',
+        description: 'โทรศัพท์ใช้งานไม่ได้',
+        reporter: 'ผู้แจ้ง',
+        issueNo: '',
+        created: '2026-12-09T00:00:00.000Z',
+        cause: '',
+        solution: '',
+        hc: '',
+        tc1: '',
+        tc2: '',
+        tc3: '',
+        tc4: '',
+        tc5: '',
+        parts: '[]',
+      },
     });
   });
 

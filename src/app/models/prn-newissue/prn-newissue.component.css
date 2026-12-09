@@ -1,6 +1,135 @@
+.issue-print-page {
+    position: relative;
+    width: 210mm;
+    height: 280mm;
+    overflow: hidden;
+    color: #000;
+    font-family: Arial, sans-serif;
+}
+
+.issue-print-background {
+    display: block;
+    width: 210mm;
+    height: 280mm;
+}
+
+.print-field {
+    position: absolute;
+    z-index: 1;
+    overflow: hidden;
+    font-size: 8pt;
+    line-height: 1.15;
+    white-space: pre-wrap;
+}
+
+.type-check {
+    font-size: 11pt;
+    font-weight: bold;
+    left: 37.8mm;
+    top: 14.56mm;
+}
+
+.type-2 { left: 102.48mm; top: 14.56mm; }
+.type-3 { left: 102.48mm; top: 20.72mm; }
+.type-4 { left: 70.14mm; top: 14.56mm; }
+.type-5 { left: 70.14mm; top: 20.72mm; }
+.type-6 { left: 37.8mm; top: 20.72mm; }
+.type-99 { left: 143.43mm; top: 14.56mm; }
+
+.other-reference {
+    left: 147mm;
+    top: 21mm;
+    width: 56.7mm;
+}
+
+.phone-number { left: 27.3mm; top: 36mm; width: 67.2mm; }
+.department { left: 85mm; top: 36mm; width: 119.7mm; }
+.contact-number { left: 41.9mm; top: 42mm; width: 54.6mm; }
+.description { left: 104mm; top: 42mm; width: 102.9mm; }
+.reporter { left: 25.2mm; top: 48.3mm; width: 67.2mm; }
+.issue-number { left: 89.2mm; top: 48.3mm; width: 42mm; }
+.issue-date { left: 143.8mm; top: 48.3mm; width: 56.7mm; }
+
+.cause { left: 38.85mm; top: 61.04mm; width: 165.9mm; height: 5.6mm; }
+.solution { left: 38.85mm; top: 67.48mm; width: 165.9mm; height: 5.6mm; }
+
+.cable-number { left: 6.3mm; top: 88.12mm; width: 25.2mm; text-align: center; }
+.tc-value { top: 88.12mm; width: 32.34mm; text-align: center; }
+.tc1 { left: 37.38mm; }
+.tc2 { left: 69.72mm; }
+.tc3 { left: 102.27mm; }
+.tc4 { left: 134.61mm; }
+.tc5 { left: 167.16mm; }
+
+.material-name-cover {
+    position: absolute;
+    z-index: 1;
+    left: 5.88mm;
+    width: 95.97mm;
+    height: 5.18mm;
+    background: #fff;
+}
+
+.material-name {
+    left: 6.3mm;
+    width: 94.5mm;
+    height: 5.32mm;
+    font-size: 7pt;
+}
+
+.material-quantity {
+    left: 102.9mm;
+    width: 31.5mm;
+    height: 5.32mm;
+    text-align: center;
+    font-size: 7pt;
+}
+
+.material-unit {
+    left: 134.82mm;
+    width: 32.13mm;
+    height: 5.32mm;
+    text-align: center;
+    font-size: 7pt;
+}
+
+.material-remark {
+    left: 167.37mm;
+    width: 35.7mm;
+    height: 5.32mm;
+    font-size: 7pt;
+}
+
+.signer {
+    width: 60.9mm;
+    text-align: center;
+    font-size: 7pt;
+}
+
+.signer small {
+    display: block;
+    font-size: 6pt;
+}
+
+.signer-1 { left: 6.3mm; top: 210mm; }
+.signer-2 { left: 71.4mm; top: 210mm; }
+.signer-3 { left: 6.3mm; top: 225.12mm; }
+.signer-4 { left: 71.4mm; top: 225.12mm; }
+.signer-5 { left: 140mm; top: 243mm; width: 60.9mm; }
+.signer-6 { left: 63mm; top: 260.68mm; width: 88.2mm; }
+
 @media print {
     .print-content {
         display: block;
+    }
+
+    @page {
+        size: A4 portrait;
+        margin: 0;
+    }
+
+    .issue-print-page {
+        page-break-inside: avoid;
     }
 }
 
